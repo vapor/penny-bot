@@ -1,6 +1,5 @@
 import Models
 import NewCodable
-import NewCodableFoundation
 import Testing
 
 #if canImport(FoundationEssentials)
@@ -54,7 +53,7 @@ struct NewCodableTests {
         let person = NewCodablePerson(age: 3, name: "Penny")
         let encoded: Data = try NewJSONEncoder().encode(person)
 
-        #expect(try NewJSONDecoder().decode(NewCodablePerson.self, from: encoded) == person)
+        #expect(try NewJSONDecoder().decode(NewCodablePerson.self, from: encoded.bytes) == person)
     }
 
     @Test
@@ -62,7 +61,7 @@ struct NewCodableTests {
         for shape in [NewCodableShape.point, .circle(radius: 1.5)] {
             let encoded: Data = try NewJSONEncoder().encode(shape)
 
-            #expect(try NewJSONDecoder().decode(NewCodableShape.self, from: encoded) == shape)
+            #expect(try NewJSONDecoder().decode(NewCodableShape.self, from: encoded.bytes) == shape)
         }
     }
 
@@ -73,7 +72,7 @@ struct NewCodableTests {
         let actual: Data = try NewJSONEncoder().encode(uuid)
 
         #expect(String(decoding: actual, as: UTF8.self) == String(decoding: expected, as: UTF8.self))
-        #expect(try NewJSONDecoder().decode(UUID.self, from: expected) == uuid)
+        #expect(try NewJSONDecoder().decode(UUID.self, from: expected.bytes) == uuid)
     }
 
     @Test
@@ -83,7 +82,7 @@ struct NewCodableTests {
         let actual: Data = try NewJSONEncoder().encode(snowflake)
 
         #expect(String(decoding: actual, as: UTF8.self) == String(decoding: expected, as: UTF8.self))
-        #expect(try NewJSONDecoder().decode(UserSnowflake.self, from: expected) == snowflake)
+        #expect(try NewJSONDecoder().decode(UserSnowflake.self, from: expected.bytes) == snowflake)
     }
 
     @Test
@@ -93,14 +92,15 @@ struct NewCodableTests {
 
         #expect(try JSONDecoder().decode(Set<UserSnowflake>.self, from: encoded) == snowflakes)
         #expect(
-            try NewJSONDecoder().decode(Set<UserSnowflake>.self, from: JSONEncoder().encode(snowflakes)) == snowflakes
+            try NewJSONDecoder().decode(Set<UserSnowflake>.self, from: JSONEncoder().encode(snowflakes).bytes)
+                == snowflakes
         )
     }
 
     @Test
     func s3AutoPingItemsKeepsTheRepositoryFormat() throws {
         let repository = #"{"items":["T-penny",["290483761559240704"],"C-vapor",["1030118727418646629"]]}"#
-        let items = try NewJSONDecoder().decode(S3AutoPingItems.self, from: Data(repository.utf8))
+        let items = try NewJSONDecoder().decode(S3AutoPingItems.self, from: repository.utf8Span)
 
         #expect(
             items.items == [
@@ -123,7 +123,7 @@ struct NewCodableTests {
     @Test
     func dynamoDBUserInteroperatesWithJSONEncoder() throws {
         let user = DynamoDBUser.createNew(forDiscordID: "1030118727418646629")
-        let fromCodable = try NewJSONDecoder().decode(DynamoDBUser.self, from: JSONEncoder().encode(user))
+        let fromCodable = try NewJSONDecoder().decode(DynamoDBUser.self, from: JSONEncoder().encode(user).bytes)
         let encoded: Data = try NewJSONEncoder().encode(user)
         let fromNewCodable = try JSONDecoder().decode(DynamoDBUser.self, from: encoded)
 

@@ -1,6 +1,5 @@
 import Models
 import NewCodable
-import NewCodableFoundation
 import SotoS3
 
 package import class SotoCore.AWSClient

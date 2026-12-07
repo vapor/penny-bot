@@ -1,5 +1,4 @@
 package import NewCodable
-import NewCodableFoundation
 
 #if canImport(FoundationEssentials)
 package import FoundationEssentials

@@ -6,13 +6,13 @@ public import FoundationEssentials
 public import Foundation
 #endif
 
-extension UUID: JSONEncodable {
+extension UUID: @retroactive JSONEncodable {
     public func encode(to encoder: inout JSONDirectEncoder) throws(CodingError.Encoding) {
         try encoder.encodeString(self.uuidString)
     }
 }
 
-extension UUID: JSONDecodable {
+extension UUID: @retroactive JSONDecodable {
     public static func decode(
         from decoder: inout some JSONDecoderProtocol & ~Escapable
     ) throws(CodingError.Decoding) -> Self {
