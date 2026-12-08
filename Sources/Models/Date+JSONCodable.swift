@@ -8,7 +8,7 @@ public import Foundation
 
 extension Date: @retroactive JSONEncodable {
     public func encode(to encoder: inout JSONDirectEncoder) throws(CodingError.Encoding) {
-        try encoder.encode(self.timeIntervalSinceReferenceDate)
+        try encoder.encode(self.timeIntervalSince1970)
     }
 }
 
@@ -16,6 +16,6 @@ extension Date: @retroactive JSONDecodable {
     public static func decode(
         from decoder: inout some JSONDecoderProtocol & ~Escapable
     ) throws(CodingError.Decoding) -> Self {
-        try Self(timeIntervalSinceReferenceDate: decoder.decode(TimeInterval.self))
+        try Self(timeIntervalSince1970: decoder.decode(TimeInterval.self))
     }
 }

@@ -123,16 +123,20 @@ struct NewCodableTests {
     @Test
     func dynamoDBUserInteroperatesWithJSONEncoder() throws {
         let user = DynamoDBUser.createNew(forDiscordID: "1030118727418646629")
-        let fromCodable = try NewJSONDecoder().decode(DynamoDBUser.self, from: JSONEncoder().encode(user).bytes)
+        let encoder = JSONEncoder()
+        encoder.dateEncodingStrategy = .secondsSince1970
+        let decoder = JSONDecoder()
+        decoder.dateDecodingStrategy = .secondsSince1970
+        let fromCodable = try NewJSONDecoder().decode(DynamoDBUser.self, from: encoder.encode(user).bytes)
         let encoded: Data = try NewJSONEncoder().encode(user)
-        let fromNewCodable = try JSONDecoder().decode(DynamoDBUser.self, from: encoded)
+        let fromNewCodable = try decoder.decode(DynamoDBUser.self, from: encoded)
 
         for decoded in [fromCodable, fromNewCodable] {
             #expect(decoded.id == user.id)
             #expect(decoded.discordID == user.discordID)
             #expect(decoded.githubID == user.githubID)
             #expect(decoded.coinCount == user.coinCount)
-            #expect(decoded.createdAt == user.createdAt)
+            #expect(decoded.createdAt.timeIntervalSince1970 == user.createdAt.timeIntervalSince1970)
         }
     }
 }
