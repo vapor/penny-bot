@@ -3,7 +3,6 @@ import EvolutionMetadataModel
 import GitHubAPI
 import HTTPTypes
 import NewCodable
-import NewCodableFoundation
 
 @testable import Penny
 
@@ -46,7 +45,7 @@ enum TestData {
         as: D.Type = D.self
     ) -> D {
         let data = resource(named: name)
-        return try! NewJSONDecoder().decode(D.self, from: data)
+        return try! NewJSONDecoder().decode(D.self, from: data.bytes)
     }
 
     static let vaporGuild = resource(

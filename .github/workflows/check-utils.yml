@@ -37,8 +37,6 @@ jobs:
           # so the script can dodge GH API rate limits by using this token
           GITHUB_TOKEN: ${{ github.token }}
         run: |
-          printf '%s\n' "- Running NewCodable Sync..."
-          swift utils/NewCodableSync.swift
           printf '%s\n' "- Running GitHubAPI Sync..."
           swift utils/GitHubAPISync.swift
 

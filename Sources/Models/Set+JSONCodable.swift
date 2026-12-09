@@ -1,6 +1,6 @@
 public import NewCodable
 
-extension Set: JSONEncodable where Element: JSONEncodable {
+extension Set: @retroactive JSONEncodable where Element: JSONEncodable {
     public func encode(to encoder: inout JSONDirectEncoder) throws(CodingError.Encoding) {
         try encoder.encodeArray { arrayEncoder throws(CodingError.Encoding) in
             for element in self {
@@ -10,7 +10,7 @@ extension Set: JSONEncodable where Element: JSONEncodable {
     }
 }
 
-extension Set: JSONDecodable where Element: JSONDecodable {
+extension Set: @retroactive JSONDecodable where Element: JSONDecodable {
     public static func decode(
         from decoder: inout some JSONDecoderProtocol & ~Escapable
     ) throws(CodingError.Decoding) -> Self {
