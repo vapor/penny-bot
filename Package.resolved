@@ -1,5 +1,5 @@
 {
-  "originHash" : "6f7f67a5901a2f3a2358a557f3ef3be0351cce5cf0fa82c12ac55080e5563285",
+  "originHash" : "82613d024dae6d8ed4f3feeb45c9bd5602f0baed34b8cdcf9b2db2f727d9f014",
   "pins" : [
     {
       "identity" : "async-http-client",
@@ -368,6 +368,15 @@
       "state" : {
         "revision" : "550e8b5ef6eca8ea0af4cf7cb16e7ee087c9b037",
         "version" : "1.0.0"
+      }
+    },
+    {
+      "identity" : "swift-serialization",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/swiftlang/swift-serialization.git",
+      "state" : {
+        "revision" : "5c279dfe8610692728c9088a2b249d7fbdcf6dbf",
+        "version" : "0.0.1"
       }
     },
     {

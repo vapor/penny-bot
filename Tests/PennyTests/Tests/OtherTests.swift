@@ -1,7 +1,6 @@
 import EvolutionMetadataModel
 import Markdown
 import NewCodable
-import NewCodableFoundation
 import Testing
 
 @testable import Models
@@ -146,7 +145,7 @@ struct OtherTests {
             #expect(string == #""T-Hello-world""#)
 
             let decoder = NewJSONDecoder()
-            let decoded = try decoder.decode(Expression.self, from: encoded)
+            let decoded = try decoder.decode(Expression.self, from: encoded.bytes)
 
             switch decoded {
             case .matches("Hello-world"): break
@@ -165,7 +164,7 @@ struct OtherTests {
             #expect(string == #""C-Hello-world""#)
 
             let decoder = NewJSONDecoder()
-            let decoded = try decoder.decode(Expression.self, from: encoded)
+            let decoded = try decoder.decode(Expression.self, from: encoded.bytes)
 
             switch decoded {
             case .contains("Hello-world"): break

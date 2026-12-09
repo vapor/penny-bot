@@ -43,6 +43,91 @@ extension Components {
                 self.body = body
             }
         }
+        package struct RequiresAuthentication: Sendable, Hashable {
+            /// - Remark: Generated from `#/components/responses/requires_authentication/content`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/components/responses/requires_authentication/content/application\/json`.
+                case json(Components.Schemas.BasicError)
+                /// The associated value of the enum case if `self` is `.json`.
+                ///
+                /// - Throws: An error if `self` is not `.json`.
+                /// - SeeAlso: `.json`.
+                package var json: Components.Schemas.BasicError {
+                    get throws {
+                        switch self {
+                        case let .json(body):
+                            return body
+                        }
+                    }
+                }
+            }
+            /// Received HTTP response body
+            package var body: Components.Responses.RequiresAuthentication.Body
+            /// Creates a new `RequiresAuthentication`.
+            ///
+            /// - Parameters:
+            ///   - body: Received HTTP response body
+            package init(body: Components.Responses.RequiresAuthentication.Body) {
+                self.body = body
+            }
+        }
+        package struct ServiceUnavailable: Sendable, Hashable {
+            /// - Remark: Generated from `#/components/responses/service_unavailable/content`.
+            @frozen package enum Body: Sendable, Hashable {
+                /// - Remark: Generated from `#/components/responses/service_unavailable/content/json`.
+                package struct JsonPayload: Codable, Hashable, Sendable {
+                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/code`.
+                    package var code: Swift.String?
+                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/message`.
+                    package var message: Swift.String?
+                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/documentation_url`.
+                    package var documentationUrl: Swift.String?
+                    /// Creates a new `JsonPayload`.
+                    ///
+                    /// - Parameters:
+                    ///   - code:
+                    ///   - message:
+                    ///   - documentationUrl:
+                    package init(
+                        code: Swift.String? = nil,
+                        message: Swift.String? = nil,
+                        documentationUrl: Swift.String? = nil
+                    ) {
+                        self.code = code
+                        self.message = message
+                        self.documentationUrl = documentationUrl
+                    }
+                    package enum CodingKeys: String, CodingKey {
+                        case code
+                        case message
+                        case documentationUrl = "documentation_url"
+                    }
+                }
+                /// - Remark: Generated from `#/components/responses/service_unavailable/content/application\/json`.
+                case json(Components.Responses.ServiceUnavailable.Body.JsonPayload)
+                /// The associated value of the enum case if `self` is `.json`.
+                ///
+                /// - Throws: An error if `self` is not `.json`.
+                /// - SeeAlso: `.json`.
+                package var json: Components.Responses.ServiceUnavailable.Body.JsonPayload {
+                    get throws {
+                        switch self {
+                        case let .json(body):
+                            return body
+                        }
+                    }
+                }
+            }
+            /// Received HTTP response body
+            package var body: Components.Responses.ServiceUnavailable.Body
+            /// Creates a new `ServiceUnavailable`.
+            ///
+            /// - Parameters:
+            ///   - body: Received HTTP response body
+            package init(body: Components.Responses.ServiceUnavailable.Body) {
+                self.body = body
+            }
+        }
         package struct BadRequest: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/bad_request/content`.
             @frozen package enum Body: Sendable, Hashable {
@@ -126,34 +211,6 @@ extension Components {
         package struct NotModified: Sendable, Hashable {
             /// Creates a new `NotModified`.
             package init() {}
-        }
-        package struct RequiresAuthentication: Sendable, Hashable {
-            /// - Remark: Generated from `#/components/responses/requires_authentication/content`.
-            @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/requires_authentication/content/application\/json`.
-                case json(Components.Schemas.BasicError)
-                /// The associated value of the enum case if `self` is `.json`.
-                ///
-                /// - Throws: An error if `self` is not `.json`.
-                /// - SeeAlso: `.json`.
-                package var json: Components.Schemas.BasicError {
-                    get throws {
-                        switch self {
-                        case let .json(body):
-                            return body
-                        }
-                    }
-                }
-            }
-            /// Received HTTP response body
-            package var body: Components.Responses.RequiresAuthentication.Body
-            /// Creates a new `RequiresAuthentication`.
-            ///
-            /// - Parameters:
-            ///   - body: Received HTTP response body
-            package init(body: Components.Responses.RequiresAuthentication.Body) {
-                self.body = body
-            }
         }
         package struct Forbidden: Sendable, Hashable {
             /// - Remark: Generated from `#/components/responses/forbidden/content`.
@@ -264,63 +321,6 @@ extension Components {
             /// - Parameters:
             ///   - body: Received HTTP response body
             package init(body: Components.Responses.Conflict.Body) {
-                self.body = body
-            }
-        }
-        package struct ServiceUnavailable: Sendable, Hashable {
-            /// - Remark: Generated from `#/components/responses/service_unavailable/content`.
-            @frozen package enum Body: Sendable, Hashable {
-                /// - Remark: Generated from `#/components/responses/service_unavailable/content/json`.
-                package struct JsonPayload: Codable, Hashable, Sendable {
-                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/code`.
-                    package var code: Swift.String?
-                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/message`.
-                    package var message: Swift.String?
-                    /// - Remark: Generated from `#/components/responses/service_unavailable/content/json/documentation_url`.
-                    package var documentationUrl: Swift.String?
-                    /// Creates a new `JsonPayload`.
-                    ///
-                    /// - Parameters:
-                    ///   - code:
-                    ///   - message:
-                    ///   - documentationUrl:
-                    package init(
-                        code: Swift.String? = nil,
-                        message: Swift.String? = nil,
-                        documentationUrl: Swift.String? = nil
-                    ) {
-                        self.code = code
-                        self.message = message
-                        self.documentationUrl = documentationUrl
-                    }
-                    package enum CodingKeys: String, CodingKey {
-                        case code
-                        case message
-                        case documentationUrl = "documentation_url"
-                    }
-                }
-                /// - Remark: Generated from `#/components/responses/service_unavailable/content/application\/json`.
-                case json(Components.Responses.ServiceUnavailable.Body.JsonPayload)
-                /// The associated value of the enum case if `self` is `.json`.
-                ///
-                /// - Throws: An error if `self` is not `.json`.
-                /// - SeeAlso: `.json`.
-                package var json: Components.Responses.ServiceUnavailable.Body.JsonPayload {
-                    get throws {
-                        switch self {
-                        case let .json(body):
-                            return body
-                        }
-                    }
-                }
-            }
-            /// Received HTTP response body
-            package var body: Components.Responses.ServiceUnavailable.Body
-            /// Creates a new `ServiceUnavailable`.
-            ///
-            /// - Parameters:
-            ///   - body: Received HTTP response body
-            package init(body: Components.Responses.ServiceUnavailable.Body) {
                 self.body = body
             }
         }

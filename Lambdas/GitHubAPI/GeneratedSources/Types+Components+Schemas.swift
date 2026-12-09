@@ -3599,6 +3599,47 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/issue/state`.
             package var state: Swift.String
+            /// The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.
+            ///
+            /// - Remark: Generated from `#/components/schemas/issue/status`.
+            package struct StatusPayload: Codable, Hashable, Sendable {
+                /// The stable identifier of the planning status.
+                ///
+                /// - Remark: Generated from `#/components/schemas/issue/status/id`.
+                package var id: Swift.Int64
+                /// The display name of the planning status, which may change in the future.
+                ///
+                /// - Remark: Generated from `#/components/schemas/issue/status/name`.
+                package var name: Swift.String
+                /// A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.
+                ///
+                /// - Remark: Generated from `#/components/schemas/issue/status/category`.
+                package var category: Swift.String
+                /// Creates a new `StatusPayload`.
+                ///
+                /// - Parameters:
+                ///   - id: The stable identifier of the planning status.
+                ///   - name: The display name of the planning status, which may change in the future.
+                ///   - category: A stable identifier for the category, such as `backlog`, `planned`, `started`, `completed`, `not_planned` or `duplicate`. Clients should expect new keys to be added.
+                package init(
+                    id: Swift.Int64,
+                    name: Swift.String,
+                    category: Swift.String
+                ) {
+                    self.id = id
+                    self.name = name
+                    self.category = category
+                }
+                package enum CodingKeys: String, CodingKey {
+                    case id
+                    case name
+                    case category
+                }
+            }
+            /// The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.
+            ///
+            /// - Remark: Generated from `#/components/schemas/issue/status`.
+            package var status: Components.Schemas.Issue.StatusPayload?
             /// The reason for the current state
             ///
             /// - Remark: Generated from `#/components/schemas/issue/state_reason`.
@@ -3852,6 +3893,7 @@ extension Components {
             ///   - htmlUrl:
             ///   - number: Number uniquely identifying the issue within its repository
             ///   - state: State of the issue; either 'open' or 'closed'
+            ///   - status: The status of the issue, or `null` if it has none. Issue statuses are in public preview and subject to change.
             ///   - stateReason: The reason for the current state
             ///   - title: Title of the issue
             ///   - body: Contents of the issue
@@ -3893,6 +3935,7 @@ extension Components {
                 htmlUrl: Swift.String,
                 number: Swift.Int,
                 state: Swift.String,
+                status: Components.Schemas.Issue.StatusPayload? = nil,
                 stateReason: Components.Schemas.Issue.StateReasonPayload? = nil,
                 title: Swift.String,
                 body: Swift.String? = nil,
@@ -3934,6 +3977,7 @@ extension Components {
                 self.htmlUrl = htmlUrl
                 self.number = number
                 self.state = state
+                self.status = status
                 self.stateReason = stateReason
                 self.title = title
                 self.body = body
@@ -3976,6 +4020,7 @@ extension Components {
                 case htmlUrl = "html_url"
                 case number
                 case state
+                case status
                 case stateReason = "state_reason"
                 case title
                 case body
@@ -8344,6 +8389,14 @@ extension Components {
             package var body: Swift.String
             /// - Remark: Generated from `#/components/schemas/pull-request-review/state`.
             package var state: Swift.String
+            /// Whether this review was produced by Copilot code review. Bot authorship alone does not establish provenance.
+            ///
+            /// - Remark: Generated from `#/components/schemas/pull-request-review/is_copilot_code_review`.
+            package var isCopilotCodeReview: Swift.Bool?
+            /// The persisted effective effort used to produce this Copilot code review, or null if unavailable. For more information, see [Review effort level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).
+            ///
+            /// - Remark: Generated from `#/components/schemas/pull-request-review/copilot_code_review_effort`.
+            package var copilotCodeReviewEffort: Swift.String?
             /// - Remark: Generated from `#/components/schemas/pull-request-review/html_url`.
             package var htmlUrl: Swift.String
             /// - Remark: Generated from `#/components/schemas/pull-request-review/pull_request_url`.
@@ -8423,6 +8476,8 @@ extension Components {
             ///   - user:
             ///   - body: The text of the review.
             ///   - state:
+            ///   - isCopilotCodeReview: Whether this review was produced by Copilot code review. Bot authorship alone does not establish provenance.
+            ///   - copilotCodeReviewEffort: The persisted effective effort used to produce this Copilot code review, or null if unavailable. For more information, see [Review effort level](https://docs.github.com/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review#review-effort-level).
             ///   - htmlUrl:
             ///   - pullRequestUrl:
             ///   - _links:
@@ -8437,6 +8492,8 @@ extension Components {
                 user: Components.Schemas.NullableSimpleUser? = nil,
                 body: Swift.String,
                 state: Swift.String,
+                isCopilotCodeReview: Swift.Bool? = nil,
+                copilotCodeReviewEffort: Swift.String? = nil,
                 htmlUrl: Swift.String,
                 pullRequestUrl: Swift.String,
                 _links: Components.Schemas.PullRequestReview._LinksPayload,
@@ -8451,6 +8508,8 @@ extension Components {
                 self.user = user
                 self.body = body
                 self.state = state
+                self.isCopilotCodeReview = isCopilotCodeReview
+                self.copilotCodeReviewEffort = copilotCodeReviewEffort
                 self.htmlUrl = htmlUrl
                 self.pullRequestUrl = pullRequestUrl
                 self._links = _links
@@ -8466,6 +8525,8 @@ extension Components {
                 case user
                 case body
                 case state
+                case isCopilotCodeReview = "is_copilot_code_review"
+                case copilotCodeReviewEffort = "copilot_code_review_effort"
                 case htmlUrl = "html_url"
                 case pullRequestUrl = "pull_request_url"
                 case _links
