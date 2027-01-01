@@ -855,13 +855,13 @@ extension Components {
             ///
             /// - Remark: Generated from `#/components/schemas/app-permissions/organization_copilot_agent_settings`.
             package var organizationCopilotAgentSettings: Components.Schemas.AppPermissions.OrganizationCopilotAgentSettingsPayload?
-            /// The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change.
+            /// The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed.
             ///
             /// - Remark: Generated from `#/components/schemas/app-permissions/organization_copilot_requests`.
             @frozen package enum OrganizationCopilotRequestsPayload: String, Codable, Hashable, Sendable, CaseIterable {
                 case read = "read"
             }
-            /// The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change.
+            /// The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed.
             ///
             /// - Remark: Generated from `#/components/schemas/app-permissions/organization_copilot_requests`.
             package var organizationCopilotRequests: Components.Schemas.AppPermissions.OrganizationCopilotRequestsPayload?
@@ -1124,7 +1124,7 @@ extension Components {
             ///   - organizationCustomProperties: The level of permission to grant the access token for repository custom properties management at the organization level.
             ///   - organizationCopilotSeatManagement: The level of permission to grant the access token for managing access to GitHub Copilot for members of an organization with a Copilot Business subscription. This property is in public preview and is subject to change.
             ///   - organizationCopilotAgentSettings: The level of permission to grant the access token to view and manage Copilot cloud agent settings for an organization.
-            ///   - organizationCopilotRequests: The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed. This property is in public preview and is subject to change.
+            ///   - organizationCopilotRequests: The level of permission to grant the access token to make Copilot requests billed to the organization where the app is installed.
             ///   - organizationExternalPropertiesForRepos: The level of permission to grant the access token for managing external custom properties for repositories in an organization.
             ///   - organizationAnnouncementBanners: The level of permission to grant the access token to view and manage announcement banners for an organization.
             ///   - organizationEvents: The level of permission to grant the access token to view events triggered by an activity in an organization.

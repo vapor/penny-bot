@@ -25,7 +25,7 @@ package enum Operations {
     ///
     /// Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
     ///
-    /// You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+    /// To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
     ///
     /// - Remark: HTTP `POST /app/installations/{installation_id}/access_tokens`.
     /// - Remark: Generated from `#/paths//app/installations/{installation_id}/access_tokens/post(apps/create-installation-access-token)`.
@@ -47,6 +47,21 @@ package enum Operations {
                 }
             }
             package var path: Operations.AppsCreateInstallationAccessToken.Input.Path
+            /// - Remark: Generated from `#/paths/app/installations/{installation_id}/access_tokens/POST/query`.
+            package struct Query: Sendable, Hashable {
+                /// The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT.
+                ///
+                /// - Remark: Generated from `#/paths/app/installations/{installation_id}/access_tokens/POST/query/client_id`.
+                package var clientId: Components.Parameters.FederatedClientId?
+                /// Creates a new `Query`.
+                ///
+                /// - Parameters:
+                ///   - clientId: The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT.
+                package init(clientId: Components.Parameters.FederatedClientId? = nil) {
+                    self.clientId = clientId
+                }
+            }
+            package var query: Operations.AppsCreateInstallationAccessToken.Input.Query
             /// - Remark: Generated from `#/paths/app/installations/{installation_id}/access_tokens/POST/header`.
             package struct Headers: Sendable, Hashable {
                 package var accept: [OpenAPIRuntime.AcceptHeaderContentType<Operations.AppsCreateInstallationAccessToken.AcceptableContentType>]
@@ -102,14 +117,17 @@ package enum Operations {
             ///
             /// - Parameters:
             ///   - path:
+            ///   - query:
             ///   - headers:
             ///   - body:
             package init(
                 path: Operations.AppsCreateInstallationAccessToken.Input.Path,
+                query: Operations.AppsCreateInstallationAccessToken.Input.Query = .init(),
                 headers: Operations.AppsCreateInstallationAccessToken.Input.Headers = .init(),
                 body: Operations.AppsCreateInstallationAccessToken.Input.Body? = nil
             ) {
                 self.path = path
+                self.query = query
                 self.headers = headers
                 self.body = body
             }
@@ -253,6 +271,29 @@ package enum Operations {
                     default:
                         try throwUnexpectedResponseStatus(
                             expectedStatus: "unprocessableContent",
+                            response: self
+                        )
+                    }
+                }
+            }
+            /// Service unavailable
+            ///
+            /// - Remark: Generated from `#/paths//app/installations/{installation_id}/access_tokens/post(apps/create-installation-access-token)/responses/503`.
+            ///
+            /// HTTP response code: `503 serviceUnavailable`.
+            case serviceUnavailable(Components.Responses.ServiceUnavailable)
+            /// The associated value of the enum case if `self` is `.serviceUnavailable`.
+            ///
+            /// - Throws: An error if `self` is not `.serviceUnavailable`.
+            /// - SeeAlso: `.serviceUnavailable`.
+            package var serviceUnavailable: Components.Responses.ServiceUnavailable {
+                get throws {
+                    switch self {
+                    case let .serviceUnavailable(response):
+                        return response
+                    default:
+                        try throwUnexpectedResponseStatus(
+                            expectedStatus: "serviceUnavailable",
                             response: self
                         )
                     }
@@ -3553,7 +3594,7 @@ package enum Operations {
                     ///
                     /// - Remark: Generated from `#/paths/repos/{owner}/{repo}/issues/POST/requestBody/json/body`.
                     package var body: Swift.String?
-                    /// The initial status of the issue. Can be `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
+                    /// The initial status of the issue. Can be `Draft`, `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
                     ///
                     /// - Remark: Generated from `#/paths/repos/{owner}/{repo}/issues/POST/requestBody/json/status`.
                     package var status: Swift.String?
@@ -3792,7 +3833,7 @@ package enum Operations {
                     /// - Parameters:
                     ///   - title: The title of the issue.
                     ///   - body: The contents of the issue.
-                    ///   - status: The initial status of the issue. Can be `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
+                    ///   - status: The initial status of the issue. Can be `Draft`, `Backlog`, `Todo`, `In progress`, or `In review`. If omitted, the issue starts in `Backlog`. If you do not have permission to set the status, the supplied value is ignored and the issue starts in `Backlog`. Cannot be `null` or an empty string. Ignored when issue statuses aren't available in the repository. Issue statuses are in public preview and subject to change.
                     ///   - assignee: Login for the user that this issue should be assigned to. _NOTE: Only users with push access can set the assignee for new issues. The assignee is silently dropped otherwise. **This field is closing down.**_
                     ///   - milestone:
                     ///   - labels: Labels to associate with this issue. _NOTE: Only users with push access can set labels for new issues. Labels are silently dropped otherwise._
@@ -5401,6 +5442,13 @@ package enum Operations {
     ///
     /// Pass the appropriate [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch diff and patch formats.
     ///
+    /// When fine-grained repository permissions are required, the required permission depends on whether the request includes the diff media type:
+    ///
+    /// - Requests that include a diff media type (for example, `application/vnd.github.diff`) require the "Contents" repository permission (read).
+    /// - Requests without a diff media type, including JSON and patch (`application/vnd.github.patch`), require the "Pull requests" repository permission (read).
+    ///
+    /// "Contents" read permission doesn't authorize JSON or patch responses.
+    ///
     /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
     ///
     /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
@@ -5975,13 +6023,6 @@ package enum Operations {
     ///
     /// > [!NOTE]
     /// > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-    ///
-    /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-    ///
-    /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
-    /// - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.
-    /// - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`.
-    /// - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
     ///
     /// - Remark: HTTP `GET /repos/{owner}/{repo}/pulls/{pull_number}/files`.
     /// - Remark: Generated from `#/paths//repos/{owner}/{repo}/pulls/{pull_number}/files/get(pulls/list-files)`.
