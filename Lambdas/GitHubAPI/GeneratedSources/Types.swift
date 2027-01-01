@@ -29,7 +29,7 @@ package protocol APIProtocol: Sendable {
     ///
     /// Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
     ///
-    /// You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+    /// To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
     ///
     /// - Remark: HTTP `POST /app/installations/{installation_id}/access_tokens`.
     /// - Remark: Generated from `#/paths//app/installations/{installation_id}/access_tokens/post(apps/create-installation-access-token)`.
@@ -318,6 +318,13 @@ package protocol APIProtocol: Sendable {
     ///
     /// Pass the appropriate [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch diff and patch formats.
     ///
+    /// When fine-grained repository permissions are required, the required permission depends on whether the request includes the diff media type:
+    ///
+    /// - Requests that include a diff media type (for example, `application/vnd.github.diff`) require the "Contents" repository permission (read).
+    /// - Requests without a diff media type, including JSON and patch (`application/vnd.github.patch`), require the "Pull requests" repository permission (read).
+    ///
+    /// "Contents" read permission doesn't authorize JSON or patch responses.
+    ///
     /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
     ///
     /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
@@ -351,13 +358,6 @@ package protocol APIProtocol: Sendable {
     ///
     /// > [!NOTE]
     /// > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-    ///
-    /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-    ///
-    /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
-    /// - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.
-    /// - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`.
-    /// - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
     ///
     /// - Remark: HTTP `GET /repos/{owner}/{repo}/pulls/{pull_number}/files`.
     /// - Remark: Generated from `#/paths//repos/{owner}/{repo}/pulls/{pull_number}/files/get(pulls/list-files)`.
@@ -447,17 +447,19 @@ extension APIProtocol {
     ///
     /// Optionally, use the `permissions` body parameter to specify the permissions that the installation access token should have. If `permissions` is not specified, the installation access token will have all of the permissions that were granted to the app. The installation access token cannot be granted permissions that the app was not granted.
     ///
-    /// You must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) to access this endpoint.
+    /// To access this endpoint, you must use a [JWT](https://docs.github.com/apps/building-github-apps/authenticating-with-github-apps/#authenticating-as-a-github-app) or a federated credential. If you use a federated credential, you must also provide the `client_id` query parameter.
     ///
     /// - Remark: HTTP `POST /app/installations/{installation_id}/access_tokens`.
     /// - Remark: Generated from `#/paths//app/installations/{installation_id}/access_tokens/post(apps/create-installation-access-token)`.
     package func appsCreateInstallationAccessToken(
         path: Operations.AppsCreateInstallationAccessToken.Input.Path,
+        query: Operations.AppsCreateInstallationAccessToken.Input.Query = .init(),
         headers: Operations.AppsCreateInstallationAccessToken.Input.Headers = .init(),
         body: Operations.AppsCreateInstallationAccessToken.Input.Body? = nil
     ) async throws -> Operations.AppsCreateInstallationAccessToken.Output {
         try await appsCreateInstallationAccessToken(Operations.AppsCreateInstallationAccessToken.Input(
             path: path,
+            query: query,
             headers: headers,
             body: body
         ))
@@ -910,6 +912,13 @@ extension APIProtocol {
     ///
     /// Pass the appropriate [media type](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types) to fetch diff and patch formats.
     ///
+    /// When fine-grained repository permissions are required, the required permission depends on whether the request includes the diff media type:
+    ///
+    /// - Requests that include a diff media type (for example, `application/vnd.github.diff`) require the "Contents" repository permission (read).
+    /// - Requests without a diff media type, including JSON and patch (`application/vnd.github.patch`), require the "Pull requests" repository permission (read).
+    ///
+    /// "Contents" read permission doesn't authorize JSON or patch responses.
+    ///
     /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
     ///
     /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
@@ -961,13 +970,6 @@ extension APIProtocol {
     ///
     /// > [!NOTE]
     /// > Responses include a maximum of 3000 files. The paginated response returns 30 files per page by default.
-    ///
-    /// This endpoint supports the following custom media types. For more information, see "[Media types](https://docs.github.com/rest/using-the-rest-api/getting-started-with-the-rest-api#media-types)."
-    ///
-    /// - **`application/vnd.github.raw+json`**: Returns the raw markdown body. Response will include `body`. This is the default if you do not pass any specific media type.
-    /// - **`application/vnd.github.text+json`**: Returns a text only representation of the markdown body. Response will include `body_text`.
-    /// - **`application/vnd.github.html+json`**: Returns HTML rendered from the body's markdown. Response will include `body_html`.
-    /// - **`application/vnd.github.full+json`**: Returns raw, text, and HTML representations. Response will include `body`, `body_text`, and `body_html`.
     ///
     /// - Remark: HTTP `GET /repos/{owner}/{repo}/pulls/{pull_number}/files`.
     /// - Remark: Generated from `#/paths//repos/{owner}/{repo}/pulls/{pull_number}/files/get(pulls/list-files)`.

@@ -23,6 +23,10 @@ extension Components {
         ///
         /// - Remark: Generated from `#/components/parameters/pagination-after`.
         package typealias PaginationAfter = Swift.String
+        /// The client ID of the GitHub App. Required when authenticating with a federated credential instead of a JWT.
+        ///
+        /// - Remark: Generated from `#/components/parameters/federated-client-id`.
+        package typealias FederatedClientId = Swift.String
         /// The number of results per page (max 100). For more information, see "[Using pagination in the REST API](https://docs.github.com/rest/using-the-rest-api/using-pagination-in-the-rest-api)."
         ///
         /// - Remark: Generated from `#/components/parameters/per-page`.
